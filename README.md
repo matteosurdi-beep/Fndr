@@ -1,34 +1,32 @@
-# FNDR — first edition
+# FNDR
 
-A responsive browser-based FNDR prototype: create independent searches, browse sample discoveries, save finds, and enable browser notifications.
+**Tell us what matters. We keep looking.**
 
-## Try it
+FNDR is a responsive discovery-app prototype. It currently uses illustrative sample discoveries and stores searches locally in the browser.
 
-Open [FNDR on GitHub Pages](https://matteosurdi-beep.github.io/Fndr/) after the latest deployment completes. For notifications and offline support, use the HTTPS Pages site in a supported browser. Opening `index.html` directly from your computer will not enable service workers or notifications.
+## Editions
 
-## What works
+- [Original edition](https://matteosurdi-beep.github.io/Fndr/)
+- [Slate edition — charcoal, stone, and deep blue](https://matteosurdi-beep.github.io/Fndr/masculine/)
+
+The Slate edition is an alternate visual direction in `/masculine`; both editions share the same sample data and browser-based search features.
+
+## Current features
 
 - Create, edit, and delete independent search profiles.
-- Save and unsave discoveries.
-- Keep profiles and saved finds in this browser using local storage.
-- Opt in to a browser notification permission prompt and display a test notification.
-- Installable/offline-capable web app foundation using a manifest and service worker.
-- Responsive desktop and mobile layouts.
+- Save and unsave sample discoveries.
+- Browser-local persistence for profiles and saved finds.
+- Opt-in browser notification test and installable/offline foundation in the original edition.
+- Responsive layouts for desktop and mobile.
 
-## Notifications: important limits
+## Prototype limits
 
-This version can show a test browser notification after you opt in. **It does not yet send real discovery alerts.** The discoveries are sample data and there is no server monitoring sources or sending notifications. A service worker can receive Web Push, but actual alerts while FNDR is closed require a push subscription plus a server that securely stores subscriptions and sends pushes when new discoveries arrive. That server component is not configured in this zero-cost prototype. Email and WhatsApp are not connected.
-
-Notification permission is controlled by your browser/device. You can revoke it at any time in the site settings. Alerts may not be supported in every browser or device configuration.
-
-## Data and privacy
-
-Searches and saved items stay in this browser on this device; there is no account or cross-device sync. Do not enter sensitive personal information. The page uses Google Fonts when online; the app shell itself is cached for basic offline access.
+Discoveries are sample data. There is no live source monitoring, account system, cross-device synchronization, email delivery, WhatsApp integration, or backend push service. Searches and saved items stay in the current browser and device. Avoid entering sensitive information.
 
 ## Run locally
 
-Serve the repository with any static file server (for example `python3 -m http.server 8000`) and open `http://localhost:8000`. There are no build tools or dependencies. Browsers treat localhost as a secure context for service workers and notifications.
+Serve the repository with any static file server, then open `index.html`. For example: `python3 -m http.server 8000`. No build tools or dependencies are required.
 
 ## GitHub Pages
 
-In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`. The app will be published at `https://matteosurdi-beep.github.io/Fndr/` after deployment completes.
+In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`. Both editions will then be available at the links above after Pages finishes deploying.
