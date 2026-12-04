@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="support.css">
 </head>
 <body>
   <div class="app-shell">
@@ -33,7 +34,6 @@
         <button class="user-button"><span class="avatar">M</span><span class="user-info"><strong>Matteo</strong><small>Personal workspace</small></span><span class="more">···</span></button>
       </div>
     </aside>
-
     <main class="main-content" id="home">
       <header class="topbar"><button class="icon-button menu-button" id="menu-button" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-title">Overview</strong></div><div class="topbar-right"><span class="live-status"><i></i> Looking for you</span><button class="icon-button notification-button" aria-label="Enable browser notifications" title="Enable browser notifications">♧<b></b></button></div></header>
       <div class="page-wrap">
@@ -42,6 +42,15 @@
         <section class="section-heading"><div><div class="eyebrow">A FEW THINGS WE FOUND</div><h2>On your radar <span class="result-total" id="result-total">04</span></h2></div><button class="text-link" data-go="discover">See all discoveries <span>→</span></button></section>
         <section class="results-grid" id="results-grid" aria-live="polite"></section>
         <section class="searches-section"><div class="section-heading search-heading"><div><div class="eyebrow">STAY CURIOUS</div><h2>Your searches</h2></div><button class="text-link" id="manage-searches">Manage searches <span>→</span></button></div><div class="searches-grid" id="searches-grid"></div></section>
+        <section class="support-section" id="support" aria-labelledby="support-title">
+          <div class="support-heading"><div><div class="eyebrow">HELP FNDR GROW</div><h2 id="support-title">Support the search<span>.</span></h2><p>Choose a one-time contribution or a proposed plan to help fund development and ongoing management.</p></div><span class="support-badge">FOUNDING OPTIONS · PROPOSED</span></div>
+          <div class="support-grid">
+            <article class="support-card donation-card"><div class="support-icon">✳</div><div class="support-label">ONE-TIME</div><h3>Make a donation</h3><p>Contribute any amount, whenever you like. Every bit helps cover the time and costs behind FNDR.</p><div class="support-price">Your choice <small>one time</small></div><button class="support-action" type="button" disabled>Donations opening later</button></article>
+            <article class="support-card"><div class="support-icon">↻</div><div class="support-label">MONTHLY</div><h3>Keep it going</h3><p>A flexible monthly contribution toward product development, hosting, and management.</p><div class="support-price">€5.99 <small>/ month</small></div><button class="support-action" type="button" disabled>Subscriptions opening later</button></article>
+            <article class="support-card annual-card"><div class="support-icon">✦</div><div class="support-label">YEARLY <span class="saving-pill">SAVE ABOUT 18%</span></div><h3>Back FNDR for a year</h3><p>One yearly payment, with roughly two months free compared with paying monthly.</p><div class="support-price">€59 <small>/ year</small></div><button class="support-action" type="button" disabled>Subscriptions opening later</button></article>
+          </div>
+          <p class="support-note"><strong>Transparent for now:</strong> FNDR is still a prototype with sample discoveries, not a live monitoring service. These are proposed prices for discussion—not active offers or payment links. We’ll enable payments only when the service and its benefits are ready.</p>
+        </section>
         <footer class="footer"><a class="footer-brand" href="#home">fndr<span>.</span></a><span>Tell us what matters. We keep looking.</span><span>Made for the things you haven’t found yet <b>✳</b></span></footer>
       </div>
     </main>
