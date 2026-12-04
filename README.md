@@ -8,8 +8,9 @@ FNDR is a responsive discovery-app prototype. It currently uses illustrative sam
 
 - [Original edition](https://matteosurdi-beep.github.io/Fndr/)
 - [Slate edition — charcoal, stone, and deep blue](https://matteosurdi-beep.github.io/Fndr/masculine/)
+- [Clear edition — bold, larger type, high contrast](https://matteosurdi-beep.github.io/Fndr/clear/)
 
-The Slate edition is an alternate visual direction in `/masculine`; both editions share the same sample data and browser-based search features.
+The Slate and Clear editions are alternate visual directions; all editions share sample discovery content, search controls, and local browser storage.
 
 ## Current features
 
@@ -18,6 +19,7 @@ The Slate edition is an alternate visual direction in `/masculine`; both edition
 - Browser-local persistence for profiles and saved finds.
 - Opt-in browser notification test and installable/offline foundation in the original edition.
 - Responsive layouts for desktop and mobile.
+- Proposed donation and subscription support options, not yet connected to payments.
 
 ## Prototype limits
 
@@ -29,4 +31,4 @@ Serve the repository with any static file server, then open `index.html`. For ex
 
 ## GitHub Pages
 
-In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`. Both editions will then be available at the links above after Pages finishes deploying.
+In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`. All editions will then be available at the links above after Pages finishes deploying.
