@@ -19,10 +19,8 @@ let editingProfileId = null;
 let toastTimer;
 
 function loadProfiles() {
-  try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(data) ? data : structuredClone(defaultProfiles);
-  } catch { return structuredClone(defaultProfiles); }
+  try { const data = JSON.parse(localStorage.getItem(STORAGE_KEY)); return Array.isArray(data) ? data : structuredClone(defaultProfiles); }
+  catch { return structuredClone(defaultProfiles); }
 }
 function loadSaved() {
   try { const data = JSON.parse(localStorage.getItem(SAVED_KEY)); return Array.isArray(data) ? data : []; }
@@ -33,10 +31,7 @@ function persist() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
     localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
     return true;
-  } catch {
-    showToast('Could not save on this device. Check your browser storage settings.');
-    return false;
-  }
+  } catch { showToast('Could not save on this device. Check your browser storage settings.'); return false; }
 }
 function escapeHTML(value='') {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,17 +62,11 @@ function render() {
     sectionEyebrow.textContent = 'A FEW THINGS WE FOUND';
     sectionTitle.innerHTML = `On your radar <span class="result-total" id="result-total">${String(visible.length).padStart(2, '0')}</span>`;
   }
-  grid.innerHTML = visible.length
-    ? visible.map(cardMarkup).join('')
-    : `<div class="empty-state">${currentView === 'saved' ? 'Nothing saved just yet. Tap the heart on a discovery to keep it close.' : 'No discoveries for this search yet. FNDR will keep looking.'}</div>`;
-
+  grid.innerHTML = visible.length ? visible.map(cardMarkup).join('') : `<div class="empty-state">${currentView === 'saved' ? 'Nothing saved just yet. Tap the heart on a discovery to keep it close.' : 'No discoveries for this search yet. FNDR will keep looking.'}</div>`;
   document.getElementById('profile-nav').innerHTML = profiles.length
     ? profiles.map(p => `<button class="profile-item ${activeProfile === p.id ? 'selected' : ''}" data-profile="${escapeHTML(p.id)}"><i class="profile-dot"></i><span class="profile-name">${escapeHTML(p.name)}</span></button>`).join('')
     : '<div class="empty-state">Create your first search</div>';
-  document.getElementById('searches-grid').innerHTML = profiles.length
-    ? profiles.map(profileCardMarkup).join('')
-    : '<div class="empty-state">Start with one thing you wish you could find.</div>';
-
+  document.getElementById('searches-grid').innerHTML = profiles.length ? profiles.map(profileCardMarkup).join('') : '<div class="empty-state">Start with one thing you wish you could find.</div>';
   document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.view === currentView));
   document.getElementById('breadcrumb-title').textContent = currentView === 'saved' ? 'Saved' : activeProfile ? (profiles.find(p => p.id === activeProfile)?.name || 'Search') : currentView === 'discover' ? 'Discover' : 'Overview';
   document.querySelector('.searches-section').style.display = currentView === 'saved' ? 'none' : '';
@@ -117,7 +106,7 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
 }
 function setView(view) {
   currentView = view;
@@ -126,7 +115,44 @@ function setView(view) {
   document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth' });
   document.getElementById('sidebar').classList.remove('open');
 }
+async function enableBrowserNotifications() {
+  if (!('Notification' in window)) {
+    showToast('This browser does not support notifications.');
+    return;
+  }
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) {
+    showToast('Notifications need a secure site connection. Open FNDR on GitHub Pages.');
+    return;
+  }
+  let permission = Notification.permission;
+  if (permission === 'default') {
+    try { permission = await Notification.requestPermission(); }
+    catch { showToast('Could not request notification permission in this browser.'); return; }
+  }
+  if (permission !== 'granted') {
+    showToast(permission === 'denied' ? 'Notifications are blocked. Allow them in your browser’s site settings.' : 'Notifications were not enabled.');
+    return;
+  }
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    await registration.showNotification('FNDR notifications are on', {
+      body: 'This is a test alert. FNDR can show alerts while you have it open; background alerts need a server connection.',
+      icon: new URL('./icons/icon.svg', document.baseURI).href,
+      badge: new URL('./icons/icon.svg', document.baseURI).href,
+      tag: 'fndr-notification-test',
+      data: { url: './#discover' }
+    });
+    localStorage.setItem('fndr-notifications-enabled', 'true');
+    showToast('Test notification sent. Browser alerts are enabled on this device.');
+  } catch (error) {
+    console.error('Unable to show notification', error);
+    showToast('Could not show a notification. Check your browser and device settings.');
+  }
+}
 
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error => console.warn('FNDR offline support is unavailable:', error)));
+}
 document.getElementById('today-date').textContent = formatDate().toUpperCase();
 document.getElementById('create-profile').addEventListener('click', () => showModal());
 document.getElementById('add-profile-side').addEventListener('click', () => showModal());
@@ -158,39 +184,25 @@ document.addEventListener('click', event => {
   if (saveButton) {
     const id = saveButton.dataset.save;
     saved = saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id];
-    persist();
-    render();
-    showToast(saved.includes(id) ? 'Saved for later.' : 'Removed from your saved list.');
-    return;
+    persist(); render(); showToast(saved.includes(id) ? 'Saved for later.' : 'Removed from your saved list.'); return;
   }
   const editButton = event.target.closest('[data-edit-profile]');
-  if (editButton) {
-    const profile = profiles.find(item => item.id === editButton.dataset.editProfile);
-    if (profile) showModal(profile);
-    return;
-  }
+  if (editButton) { const profile = profiles.find(item => item.id === editButton.dataset.editProfile); if (profile) showModal(profile); return; }
   const deleteButton = event.target.closest('[data-delete-profile]');
   if (deleteButton) {
     const profile = profiles.find(item => item.id === deleteButton.dataset.deleteProfile);
     if (!profile || !window.confirm(`Delete “${profile.name}”? This only removes the saved search from this browser.`)) return;
     profiles = profiles.filter(item => item.id !== profile.id);
     if (activeProfile === profile.id) activeProfile = null;
-    persist();
-    render();
-    showToast('Search deleted from this browser.');
-    return;
+    persist(); render(); showToast('Search deleted from this browser.'); return;
   }
   const profileButton = event.target.closest('[data-profile]');
-  if (profileButton) {
-    const profile = profiles.find(item => item.id === profileButton.dataset.profile);
-    if (profile) { activeProfile = profile.id; currentView = 'discover'; render(); }
-    return;
-  }
+  if (profileButton) { const profile = profiles.find(item => item.id === profileButton.dataset.profile); if (profile) { activeProfile = profile.id; currentView = 'discover'; render(); } return; }
   const nav = event.target.closest('[data-view]');
   if (nav) { event.preventDefault(); setView(nav.dataset.view); return; }
   const go = event.target.closest('[data-go]');
   if (go) setView(go.dataset.go);
 });
 document.getElementById('menu-button').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-document.querySelector('.notification-button').addEventListener('click', () => showToast('You’re all caught up. We’ll let you know when something good turns up.'));
+document.querySelector('.notification-button').addEventListener('click', enableBrowserNotifications);
 render();
