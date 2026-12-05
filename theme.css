@@ -1,0 +1,85 @@
+/* FNDR — Clear, search-first visual system */
+:root {
+  --canvas: #f5f7f5;
+  --surface: #ffffff;
+  --ink: #1e2a22;
+  --muted: #667168;
+  --green: #315c43;
+  --green-dark: #244936;
+  --green-soft: #edf3ef;
+  --line: #dde5de;
+  --orange: #df875f;
+}
+
+body { background: var(--canvas); color: var(--ink); font-size: 17px; }
+.main-content { background: var(--canvas); }
+.sidebar { background: #fff; }
+.topbar { background: rgba(255,255,255,.96); }
+
+/* Comfortable reading scale */
+.nav-link, .profile-item, .button, .text-link { font-size: 1rem; }
+.welcome-copy, .hero-card p, .result-body p, .search-detail p { font-size: 1rem; line-height: 1.65; }
+.workspace-label, .profile-heading, .eyebrow { font-size: .78rem; }
+.section-heading h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.welcome-row h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; }
+
+/* Search is the primary interaction */
+.search-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(290px, 430px);
+  align-items: center;
+  gap: 32px;
+  margin: 8px 0 34px;
+  padding: 30px;
+  border: 1px solid #d8e4da;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eef5f0 0%, #f8faf7 100%);
+  box-shadow: 0 12px 36px rgba(49,92,67,.08);
+}
+.search-kicker { display:block; margin-bottom:8px; color:#58705f; font-size:.78rem; font-weight:800; letter-spacing:.12em; }
+.search-hero h2 { margin:0 0 7px; font:800 clamp(1.55rem,3vw,2.25rem)/1.12 Manrope,sans-serif; letter-spacing:-.04em; }
+.search-hero p { margin:0; color:var(--muted); font-size:1rem; line-height:1.55; }
+.primary-search-button {
+  width:100%; min-height:82px; display:grid; grid-template-columns:42px 1fr 28px; align-items:center; gap:12px;
+  border:2px solid #b5cbbd; border-radius:14px; background:#fff; color:var(--ink);
+  padding:14px 18px; text-align:left; font-weight:800; font-size:1.08rem; cursor:pointer;
+  box-shadow:0 8px 24px rgba(49,92,67,.10); transition:.18s ease;
+}
+.primary-search-button:hover, .primary-search-button:focus-visible {
+  border-color:var(--green); background:#fbfdfb; transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(49,92,67,.16); outline:none;
+}
+.primary-search-icon { width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--green);color:#fff;font-size:25px; }
+.primary-search-arrow { width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green); }
+
+/* Search modal */
+.modal { width:min(780px,calc(100vw - 28px)); max-width:780px; max-height:92vh; padding:38px 42px; border:1px solid #dce5de; border-radius:18px; }
+.modal h2 { font-size:clamp(1.9rem,4vw,2.5rem); line-height:1.12; }
+.modal-intro { max-width:60ch; font-size:1.05rem; line-height:1.6; color:#59665d; }
+.modal form label { display:block; margin:18px 0 8px; color:#344239; font-size:1rem; font-weight:800; }
+.modal input, .modal textarea, .modal select { min-height:56px; border:1.5px solid #adb9b0; border-radius:10px; background:#fff; color:var(--ink); font-size:1rem; }
+.modal textarea { min-height:220px; border:2px solid #93ab9a; background:#fcfdfc; padding:17px; font-size:1.06rem; line-height:1.55; }
+.modal input:focus, .modal textarea:focus, .modal select:focus { border-color:var(--green); outline:4px solid rgba(49,92,67,.12); }
+.modal-actions .button { min-height:54px; padding:13px 20px; font-size:1rem; }
+
+/* Better card and navigation balance */
+.result-card { border-color:#e2e7e2; box-shadow:0 4px 16px rgba(35,60,43,.04); }
+.result-body h3 { font-size:1rem; line-height:1.35; }
+.result-body p, .result-meta { font-size:.85rem; }
+.search-card { min-height:96px; align-items:center; }
+.search-detail h3 { font-size:1rem; }
+.search-detail p { font-size:.9rem; }
+
+@media (max-width: 700px) {
+  body { font-size:16px; }
+  .welcome-row h1 { font-size:2.15rem; }
+  .search-hero { grid-template-columns:1fr; gap:18px; margin-top:4px; padding:22px 18px; border-radius:14px; }
+  .primary-search-button { min-height:74px; grid-template-columns:40px 1fr 24px; font-size:1rem; }
+  .modal { width:calc(100vw - 20px); max-height:94vh; padding:24px 18px; }
+  .modal textarea { min-height:180px; }
+  .form-row { grid-template-columns:1fr; gap:4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
