@@ -1,5 +1,5 @@
-const CACHE_NAME = 'fndr-static-v1';
-const APP_FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/icon.svg'];
+const CACHE_NAME = 'fndr-static-v2';
+const APP_FILES = ['./', './index.html', './styles.css', './support.css', './usability.css', './app.js', './manifest.webmanifest', './icons/icon.svg'];
 const APP_URL = new URL('./', self.registration.scope).href;
 
 self.addEventListener('install', event => {
@@ -41,7 +41,6 @@ self.addEventListener('fetch', event => {
   })());
 });
 
-// A real server can send Web Push to this handler after storing each user's push subscription.
 self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; } catch { payload = { body: event.data?.text() || '' }; }
