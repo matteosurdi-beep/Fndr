@@ -1,0 +1,121 @@
+/* Readability and search-form improvements for the live FNDR app. */
+:root {
+  font-size: 17px;
+  --muted: #62685f;
+}
+
+body {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  color: #252a25;
+}
+
+p, .welcome-copy, .hero-copy, .result-description, .search-detail p {
+  line-height: 1.65;
+}
+
+.workspace-label, .profile-heading, .eyebrow, .hero-kicker, .support-label {
+  letter-spacing: 0.08em;
+}
+
+.nav-link, .profile-item, .button, .text-link, .icon-button {
+  font-size: 1rem;
+}
+
+.nav-link, .button, .profile-item {
+  min-height: 46px;
+}
+
+.section-heading h2, .support-heading h2 {
+  line-height: 1.25;
+}
+
+/* Give the search dialog more room and make the description field the focus. */
+.modal {
+  width: min(720px, calc(100vw - 32px));
+  max-width: 720px;
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.modal h2 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.modal-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+#profile-form label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #30362f;
+}
+
+#profile-form input,
+#profile-form textarea,
+#profile-form select {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1px solid #aeb6aa;
+  border-radius: 9px;
+  background: #fff;
+  color: #20251f;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+#profile-form textarea {
+  min-height: 210px;
+  resize: vertical;
+  padding: 16px;
+}
+
+#profile-form input::placeholder,
+#profile-form textarea::placeholder {
+  color: #687067;
+  opacity: 1;
+}
+
+#profile-form input:focus,
+#profile-form textarea:focus,
+#profile-form select:focus {
+  outline: 3px solid #315c4340;
+  border-color: #315c43;
+}
+
+#profile-form .form-row {
+  gap: 18px;
+}
+
+#profile-form .modal-actions {
+  margin-top: 24px;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px !important; }
+  .modal {
+    width: calc(100vw - 24px);
+    max-height: 92vh;
+    padding: 22px 18px;
+  }
+  #profile-form textarea { min-height: 180px; }
+  #profile-form .form-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
