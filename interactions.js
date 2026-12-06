@@ -8,46 +8,6 @@
     window.fndrToastTimer = setTimeout(() => node.classList.remove('show'), 3600);
   };
 
-  const form = document.getElementById('quick-search');
-  const input = document.getElementById('discovery-search');
-  const clear = document.getElementById('clear-search');
-  const grid = document.getElementById('results-grid');
-  const resultCount = document.getElementById('result-total');
-  const resultHeading = document.querySelector('.section-heading:not(.search-heading) h2');
-  const resultEyebrow = document.querySelector('.section-heading:not(.search-heading) .eyebrow');
-  const allCards = () => [...document.querySelectorAll('#results-grid .result-card')];
-  const initialHeading = 'On your radar';
-  const initialEyebrow = 'A FEW THINGS WE FOUND';
-
-  function filterDiscoveries(query = '') {
-    const normalized = query.trim().toLocaleLowerCase();
-    let shown = 0;
-    allCards().forEach(card => {
-      const matches = !normalized || card.textContent.toLocaleLowerCase().includes(normalized);
-      card.hidden = !matches;
-      if (matches) shown++;
-    });
-    if (resultCount) resultCount.textContent = String(shown).padStart(2, '0');
-    if (resultHeading) resultHeading.firstChild.textContent = normalized ? `Search results ` : `${initialHeading} `;
-    if (resultEyebrow) resultEyebrow.textContent = normalized ? `MATCHING FINDS FOR “${query.trim().slice(0, 40)}”` : initialEyebrow;
-    if (clear) clear.hidden = !normalized;
-    if (normalized && shown === 0) toast('No sample finds match that search. Try another word.');
-  }
-
-  if (form && input && grid) {
-    const datalist = document.getElementById('discovery-suggestions');
-    const titles = allCards().map(card => card.querySelector('h3')?.textContent.trim()).filter(Boolean);
-    if (datalist) datalist.innerHTML = titles.map(title => `<option value="${title.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}"></option>`).join('');
-    form.addEventListener('submit', event => { event.preventDefault(); filterDiscoveries(input.value); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    input.addEventListener('search', () => filterDiscoveries(input.value));
-    input.addEventListener('keydown', event => { if (event.key === 'Escape') { input.value = ''; filterDiscoveries(); } });
-    clear?.addEventListener('click', () => { input.value = ''; filterDiscoveries(); input.focus(); });
-    document.addEventListener('click', event => {
-      const reset = event.target.closest('[data-view="home"], [data-view="discover"], [data-view="saved"]');
-      if (reset) { input.value = ''; filterDiscoveries(); }
-    });
-  }
-
   const menu = document.getElementById('menu-button');
   const sidebar = document.getElementById('sidebar');
   const shell = document.getElementById('app-shell');
@@ -62,7 +22,8 @@
     });
     document.addEventListener('click', event => {
       if (window.innerWidth <= 700 && sidebar.classList.contains('open') && !sidebar.contains(event.target) && !menu.contains(event.target)) {
-        sidebar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+        sidebar.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
       }
     });
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fndr-main-v4';
+const CACHE_NAME = 'fndr-main-v5';
 const APP_FILES = ['./','./index.html','./styles.css','./theme.css','./functional.css','./support.css','./app.js','./interactions.js','./manifest.webmanifest','./icons/icon.svg'];
 const APP_URL = new URL('./', self.registration.scope).href;
 self.addEventListener('install', event => {
